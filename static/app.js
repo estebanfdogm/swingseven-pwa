@@ -94,11 +94,13 @@ async function refresh() {
     if(currentGeneration!==generation) return;
     isLive=SwingSignals.fresh(payload);
     lastPayload=isLive?payload:null;
+    if(!isLive) previous.clear();
     $('connection').textContent=isLive?'● MT5 conectado · '+(apiUrl?'en línea':'local'):'○ Sin lectura actual de MT5';
     $('connection').classList.toggle('live',isLive);
     $('notice').classList.toggle('warning',!isLive);
     $('notice').textContent=!isLive?(payload.message || 'MT5 está pausado o la lectura tiene más de 90 segundos. Se ocultan los niveles.'): 'Lectura activa de MT5. Todas las señales requieren validar riesgo y costes antes de operar en demo.';
     if(SwingSignals.validState(payload.state)){
+      if($('timeframe').textContent!==payload.state.timeframe) previous.clear();
       rows=payload.state.instruments;
       $('timeframe').textContent=payload.state.timeframe;
       $('updated').textContent=new Date(payload.received_utc).toLocaleTimeString('es-CO');
