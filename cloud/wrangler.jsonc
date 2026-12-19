@@ -1,0 +1,9 @@
+{
+  "name": "swingseven-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "vars": {"ALLOWED_ORIGIN": "https://estebanfdogm.github.io"},
+  "durable_objects": {"bindings": [{"name": "STATE", "class_name": "SignalRoom"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["SignalRoom"]}]
+}

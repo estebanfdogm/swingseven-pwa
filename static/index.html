@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="description" content="Señales y seguimiento teórico de siete instrumentos en MT5 demo.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>SwingSeven · Mesa de seguimiento</title><link rel="stylesheet" href="./style.css">
+  <script src="./signal-state.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="Inicio SwingSeven"><span class="brand-icon">S7</span> SwingSeven</a>
+  <span class="demo">CUENTA DEMO</span><span id="connection" class="connection">Esperando MT5</span>
+</header>
+<main>
+  <section class="intro"><div><p class="eyebrow">TU MESA DE SEGUIMIENTO</p>
+    <h1>El gráfico, despejado.<br><span>El plan, aquí.</span></h1>
+    <p class="muted">Siete instrumentos. Entradas estimadas y stops en un solo lugar.</p></div>
+    <aside class="method"><span class="pill" id="timeframe">H4</span><strong>Entrada y trailing</strong>
+      <p>Dirección filtrada por D1 + W1.<br>Las señales se confirman con velas cerradas.</p></aside>
+  </section>
+  <section class="metrics" aria-label="Resumen">
+    <div><span>En seguimiento teórico</span><strong id="active">—</strong></div>
+    <div><span>Entradas estimadas</span><strong id="pending">—</strong></div>
+    <div><span>Presupuesto por operación</span><strong>0,50 <small>USD</small></strong></div>
+    <div><span>Última lectura del indicador</span><strong id="updated" class="time">—</strong></div>
+  </section>
+  <div class="toolbar"><button id="install-app" type="button" hidden>Instalar aplicación</button><button id="enable-alerts" type="button">Activar avisos</button><span id="app-status" role="status" class="muted compact">En Android: menú de Chrome → Instalar aplicación.</span></div>
+  <details class="settings"><summary>Conexión y alertas</summary>
+    <form id="connection-form">
+      <label>Servicio de señales (URL HTTPS)<input id="api-url" type="url" placeholder="https://swingseven-api.tu-cuenta.workers.dev" autocomplete="url"></label>
+      <label>Clave privada de lectura<input id="read-token" type="password" autocomplete="off" placeholder="Solo para la conexión en línea"></label>
+      <div class="toolbar"><button type="submit">Conectar</button><button id="local-mode" type="button">Usar MT5 local</button><button id="forget-connection" type="button">Olvidar conexión</button></div>
+    </form>
+    <p class="muted compact">La URL se recuerda en este dispositivo. La clave se conserva solo durante esta sesión. No introduzcas la contraseña de XM.</p>
+    <p class="muted compact">Los avisos web funcionan mientras la aplicación está abierta y el sistema permite actualizarla. Con la aplicación cerrada, usa las notificaciones de MT5: configura tu MetaQuotes ID y activa InpPush en SwingSeven. Esta versión todavía no incluye Web Push.</p>
+  </details>
+  <div id="notice" role="status" class="notice">Conectando con las señales…</div>
+  <section class="section-title"><h2>Instrumentos</h2><span>Selecciona uno para revisar su plan</span></section>
+  <section id="instruments" class="cards" aria-label="Los siete instrumentos"></section>
+  <section class="bottom-grid">
+    <article class="detail"><div class="section-title"><h2 id="detail-title">Detalle del plan</h2><span id="detail-side">—</span></div>
+      <p id="detail-description" class="muted">Los niveles aparecerán cuando MT5 confirme una preparación.</p>
+      <div id="levels" class="levels"></div>
+      <div class="legend"><span class="blue">● Entrada estimada</span><span class="red">● Stop inicial</span><span class="orange">● Trailing</span></div>
+      <p class="muted compact" id="swap">Swaps: pendientes de lectura del servidor.</p>
+      <p class="risk">Riesgo pendiente de validar · Sin lote aprobado</p>
+      <p class="muted compact">Confirmar contrato, spread, comisión y mantenimiento en XM. Si el lote mínimo supera 0,50 USD con el stop estructural y costes, descartar la entrada.</p>
+    </article>
+    <article class="events"><div class="section-title"><h2>Cambios observados</h2><button id="clear-events" type="button">Limpiar vista</button></div>
+      <p class="muted compact">Cambios detectados durante esta sesión. Al reconectar se toma una nueva referencia; no se recuperan avisos perdidos mientras estuvo cerrada.</p>
+      <ol id="event-list"><li class="muted">Esperando nuevos cambios.</li></ol>
+    </article>
+  </section>
+  <footer><strong>Operativa simulada.</strong> Los niveles son teóricos y no representan tus posiciones abiertas.
+    Revisar concentración de riesgo en USD. Un stop puede ejecutarse peor ante saltos de precio.
+    <span>En MT5: flechas azules = preparación; verdes/rojas = activación teórica. Líneas: azul = entrada, roja = stop inicial, naranja = trailing, gris = referencia RR.</span></footer>
+</main>
+</body></html>
